@@ -1,0 +1,16 @@
+{
+  "name": "banicharnica",
+  "version": "1.0.0",
+  "description": "Система за управление на продукцията и продажбите в баничарница",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "setup": "node db/setup.js",
+    "reset": "node db/setup.js --reset",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

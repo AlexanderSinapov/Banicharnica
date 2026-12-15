@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Баничарница</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="sidebar">
+    <a class="brand" href="#sale"><img src="/logo.svg" alt="" width="40" height="40"><span>Баничарница</span></a>
+    <nav aria-label="Основно меню">
+      <a href="#sale">Продажба</a>
+      <a href="#production">Производство</a>
+      <a href="#stock">Наличности <b id="low-count" title="Изделия с ниска наличност" hidden></b></a>
+      <a href="#catalog">Каталог</a>
+      <a href="#report">Справка</a>
+    </nav>
+  </header>
+
+  <main id="view"></main>
+
+  <dialog id="product-dialog" aria-labelledby="product-title">
+    <form id="product-form" novalidate>
+      <h2 id="product-title"></h2>
+      <label>Име <input name="name" maxlength="80" autocomplete="off"></label>
+      <label>Вид <input name="category" maxlength="50" list="categories" autocomplete="off" placeholder="Изберете или въведете нов"></label>
+      <datalist id="categories"></datalist>
+      <div class="pair">
+        <label>Цена (€) <input name="price" type="number" min="0.01" max="9999.99" step="0.01"></label>
+        <label>Мин. наличност <input name="min_stock" type="number" min="0" max="10000" step="1"></label>
+      </div>
+      <p class="form-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn" data-action="close-dialog">Отказ</button>
+        <button class="btn primary">Запази</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button class="btn" value="">Отказ</button>
+        <button class="btn danger" value="yes" id="confirm-yes"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
